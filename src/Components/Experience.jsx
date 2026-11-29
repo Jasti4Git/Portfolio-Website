@@ -5,6 +5,7 @@ import '../Experience.css';
 const experiences = [
     {
         company: "National Institutes of Health",
+        logo: "/Images/NIH_LOGO.svg.png",
         role: "Full Stack Developer",
         duration: "Aug 2019 – Present",
         location: "Bethesda, MD",
@@ -17,6 +18,7 @@ const experiences = [
     },
     {
         company: "PNC Bank",
+         logo: "/Images/PNC_LOGO.svg.png",
         role: "Full Stack Developer / Production Support",
         duration: "Sep 2018 – Aug 2019",
         location: "Pittsburgh, PA",
@@ -29,6 +31,7 @@ const experiences = [
     },
     {
         company: "Social Security Administration",
+         logo: "/Images/SSA_LOGO.svg.png",
         role: "Full Stack Developer",
         duration: "Sep 2016 – Sep 2018",
         location: "Baltimore, MD",
@@ -40,6 +43,7 @@ const experiences = [
     },
     {
         company: "Wells Fargo",
+         logo: "/Images/WF_LOGO.svg.png",
         role: "Java Developer",
         duration: "Jan 2016 – Sep 2016",
         location: "San Francisco, CA",
@@ -75,17 +79,20 @@ function UpdateRolesView(companyName){
                 {experiences.map((item, index) => (
                     <div className="experience-card" key={item.company}>
                         <div className="experience-header">
-                            <div>
+                            <div className="experience-company">
+                               <img src={item.logo} alt={`${item.company} logo`} className="experience-logo" />
+                               <div>
                                 <h3>{item.company}</h3>
                                 <h4>{item.role}</h4>
+                                </div>
                             </div>
 
                             <span>{item.duration}</span>
                         </div>
 
-                        <p className="experience-location">
+                        {/* <p className="experience-location">
                             {item.location}
-                        </p>
+                        </p> */}
 
                 <button className="roles-toggle-button" onClick={() => UpdateRolesView(item.company)}>{isVisible[item.company]? "Hide roles": "Show roles" }</button>
 
